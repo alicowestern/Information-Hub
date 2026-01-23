@@ -5,42 +5,42 @@ export const categories = [
     id: 'programming',
     name: 'Programming',
     description: 'Learn various programming languages and frameworks',
-    icon: '💻',
+    icon: 'Code2',
     color: 'bg-blue-500'
   },
   {
     id: 'ai',
     name: 'Artificial Intelligence',
     description: 'AI, ML, and data science resources',
-    icon: '🤖',
+    icon: 'Bot',
     color: 'bg-purple-500'
   },
   {
     id: 'cloud',
     name: 'Cloud Computing',
     description: 'AWS, Azure, GCP and cloud technologies',
-    icon: '☁️',
+    icon: 'Cloud',
     color: 'bg-sky-500'
   },
   {
     id: 'cybersecurity',
     name: 'Cybersecurity',
     description: 'Security, ethical hacking, and protection',
-    icon: '🔒',
+    icon: 'ShieldCheck',
     color: 'bg-red-500'
   },
   {
     id: 'web-dev',
     name: 'Web Development',
     description: 'Frontend, backend, and full-stack resources',
-    icon: '🌐',
+    icon: 'Globe',
     color: 'bg-green-500'
   },
   {
     id: 'mobile',
     name: 'Mobile Development',
     description: 'iOS, Android, and cross-platform development',
-    icon: '📱',
+    icon: 'Smartphone',
     color: 'bg-indigo-500'
   }
 ];

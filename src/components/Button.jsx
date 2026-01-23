@@ -7,7 +7,7 @@ const Button = ({
   className = '',
   ...props 
 }) => {
-  const baseStyles = 'font-medium rounded-lg transition-all duration-200 inline-flex items-center justify-center'
+  const baseStyles = 'font-medium rounded-lg transition-all duration-200 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500'
   
   const variants = {
     primary: 'bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800',

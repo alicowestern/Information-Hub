@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { BookOpen } from 'lucide-react'
 
 const Header = () => {
   const location = useLocation()
@@ -12,8 +13,10 @@ const Header = () => {
       <nav className="container-custom py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
-            <span className="text-2xl font-bold text-primary-600">📚</span>
-            <span className="text-xl font-bold text-gray-800">Information Hub</span>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700 ring-1 ring-primary-100">
+              <BookOpen className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="text-xl font-bold text-gray-800 tracking-tight">Information Hub</span>
           </Link>
           
           <div className="hidden md:flex items-center space-x-6">

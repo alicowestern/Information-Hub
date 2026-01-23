@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BookOpen } from 'lucide-react'
 
 const Footer = () => {
   return (
@@ -7,7 +8,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <h3 className="text-white font-bold text-lg mb-4 flex items-center space-x-2">
-              <span>📚</span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/10">
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+              </span>
               <span>Information Hub</span>
             </h3>
             <p className="text-sm">
