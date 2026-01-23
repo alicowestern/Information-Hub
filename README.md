@@ -4,7 +4,6 @@ Information Hub is a full-stack–ready web platform designed to help students a
 
 The project focuses on real user workflows: browsing resources, saving useful content, and (in future phases) contributing resources that are reviewed and approved by an admin. It is built with scalability, clarity, and maintainability in mind.
 
-
 What This Project Demonstrates
 
 This project is intentionally designed to reflect real product thinking, not just UI implementation.
@@ -15,9 +14,7 @@ Product-oriented UI decisions (not just visuals)
 Backend-ready structure with clear upgrade paths
 Strong understanding of real-world learning platforms
 
-
-
- Key Features (Current)
+Key Features (Current)
 
 Responsive, mobile-first UI
 Client-side routing with React Router
@@ -26,8 +23,6 @@ Frontend search and filtering
 Resource detail views with official external links
 Clean, reusable component system
 Fast development and build pipeline using Vite
-
-
 
 Planned Product Features
 
@@ -41,7 +36,6 @@ Backend API integration
 
 This roadmap reflects how the product would evolve in a real startup or team environment.
 
-
 Tech Stack
 
 React 18 – Component architecture
@@ -54,9 +48,9 @@ This stack was chosen for performance, scalability, and industry relevance.
 
 ---
 
- Project Structure
+Project Structure
 
-```
+````
 Information Hub/
 ├── src/
 │   ├── components/          # Reusable UI components
@@ -86,11 +80,9 @@ Getting Started
 ```bash
 npm install
 npm run dev
-```
+````
 
 The app runs locally using Vite for fast iteration and hot reloads.
-
-
 
 Design Principles
 
@@ -100,7 +92,6 @@ Minimal but purposeful UI
 Reusable, readable code
 
 Every design decision is made with maintainability and real users in mind.
-
 
 Why This Project Matters
 
@@ -114,8 +105,6 @@ Product thinking
 Readable, maintainable code
 Real-world feature planning
 
-
-
 Future Direction
 
 The project is designed to evolve into a full-stack application with:
@@ -125,11 +114,6 @@ Role-based access (users / admins)
 Community contribution workflows
 Moderation and quality control
 
-
 License
 
 This project is built for professional portfolio use and learning purposes.
-
-
-
-
