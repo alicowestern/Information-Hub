@@ -8,6 +8,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import ShareResource from './pages/ShareResource'
 import LoginSignup from './pages/LoginSignup'
+import Profile from './pages/Profile'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             <Route path="/resources/:id" element={<ResourceDetails />} />
             <Route path="/share-resource" element={<ShareResource />} />
             <Route path="/auth" element={<LoginSignup />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>

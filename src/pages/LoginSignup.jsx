@@ -1,10 +1,38 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
-import { Mail, Lock, User, ArrowRight, Github } from 'lucide-react'
+import { Mail, Lock, User, ArrowRight, Github, Loader2 } from 'lucide-react'
+import { api } from '../services/api'
 
 const LoginSignup = () => {
     const [isLogin, setIsLogin] = useState(true)
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState('')
+    const [formData, setFormData] = useState({ name: '', email: '', password: '' })
+    const navigate = useNavigate()
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value })
+    }
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        setIsLoading(true)
+        setError('')
+
+        try {
+            if (isLogin) {
+                await api.login({ email: formData.email, password: formData.password })
+            } else {
+                await api.register(formData)
+            }
+            navigate('/') // Redirect to home or previous page
+        } catch (err) {
+            setError(err.message || 'Something went wrong')
+        } finally {
+            setIsLoading(false)
+        }
+    }
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
@@ -24,7 +52,13 @@ const LoginSignup = () => {
 
             <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
                 <div className="bg-white py-8 px-4 shadow-xl shadow-gray-200/50 sm:rounded-xl sm:px-10 border border-gray-100">
-                    <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                    <form className="space-y-6" onSubmit={handleSubmit}>
+                        {error && (
+                            <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm flex items-center">
+                                {error}
+                            </div>
+                        )}
+
                         {!isLogin && (
                             <div>
                                 <label htmlFor="name" className="block text-sm font-medium text-gray-700">
@@ -40,6 +74,8 @@ const LoginSignup = () => {
                                         type="text"
                                         autoComplete="name"
                                         required
+                                        value={formData.name}
+                                        onChange={handleChange}
                                         className="block w-full pl-10 px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                                         placeholder="John Doe"
                                     />
@@ -61,6 +97,8 @@ const LoginSignup = () => {
                                     type="email"
                                     autoComplete="email"
                                     required
+                                    value={formData.email}
+                                    onChange={handleChange}
                                     className="block w-full pl-10 px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                                     placeholder="you@example.com"
                                 />
@@ -81,6 +119,8 @@ const LoginSignup = () => {
                                     type="password"
                                     autoComplete="current-password"
                                     required
+                                    value={formData.password}
+                                    onChange={handleChange}
                                     className="block w-full pl-10 px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                                     placeholder="••••••••"
                                 />
@@ -113,9 +153,16 @@ const LoginSignup = () => {
                             <Button
                                 type="submit"
                                 variant="primary"
+                                disabled={isLoading}
                                 className="w-full justify-center py-2.5 text-base shadow-lg shadow-primary-500/20"
                             >
-                                {isLogin ? 'Sign in' : 'Create account'} <ArrowRight className="ml-2 w-4 h-4" />
+                                {isLoading ? (
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                ) : (
+                                    <>
+                                        {isLogin ? 'Sign in' : 'Create account'} <ArrowRight className="ml-2 w-4 h-4" />
+                                    </>
+                                )}
                             </Button>
                         </div>
                     </form>
@@ -145,7 +192,10 @@ const LoginSignup = () => {
                         <p className="text-sm text-gray-600">
                             {isLogin ? "Don't have an account? " : "Already have an account? "}
                             <button
-                                onClick={() => setIsLogin(!isLogin)}
+                                onClick={() => {
+                                    setIsLogin(!isLogin)
+                                    setError('')
+                                }}
                                 className="font-medium text-primary-600 hover:text-primary-500 transition-colors"
                             >
                                 {isLogin ? 'Sign up' : 'Log in'}

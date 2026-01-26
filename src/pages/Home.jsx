@@ -1,12 +1,43 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { categories, resources } from '../data/mockData'
+import { categories } from '../data/mockData'
 import CategoryCard from '../components/CategoryCard'
 import ResourceCard from '../components/ResourceCard'
+import SkeletonLoader from '../components/SkeletonLoader'
 import Button from '../components/Button'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles, Loader2 } from 'lucide-react'
+import { api } from '../services/api'
 
 const Home = () => {
-  const featuredResources = resources.filter(resource => resource.featured).slice(0, 3)
+  const [featuredResources, setFeaturedResources] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchFeatured = async () => {
+      setLoading(true)
+      try {
+        // Try API first
+        const data = await Promise.race([
+          api.getResources(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 1000))
+        ])
+        const featured = data.filter(r => r.featured).slice(0, 3)
+        if (featured.length > 0) {
+          setFeaturedResources(featured)
+          setLoading(false)
+          return
+        }
+      } catch (error) {
+        console.log('Using mock data for featured resources')
+      }
+      
+      // Fallback to mock data
+      const { resources } = await import('../data/mockData')
+      setFeaturedResources(resources.filter(r => r.featured).slice(0, 3))
+      setLoading(false)
+    }
+    fetchFeatured()
+  }, [])
 
   return (
     <div>
@@ -70,13 +101,25 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {featuredResources.map(resource => (
-              <div key={resource.id} className="h-full">
-                <ResourceCard resource={resource} />
-              </div>
-            ))}
-          </div>
+          {loading ? (
+            <SkeletonLoader count={3} />
+          ) : featuredResources.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              {featuredResources.map((resource, index) => (
+                <div
+                  key={resource._id || resource.id}
+                  className="h-full animate-fade-in stagger-1"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <ResourceCard resource={{ ...resource, id: resource._id || resource.id }} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 bg-gray-50 rounded-2xl border border-gray-200">
+              <p className="text-gray-600">No featured resources available at the moment.</p>
+            </div>
+          )}
 
           <div className="text-center md:hidden">
             <Link to="/resources">

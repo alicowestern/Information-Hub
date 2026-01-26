@@ -1,41 +1,58 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
-import { resources, categories } from '../data/mockData'
+import { useSearchParams } from 'react-router-dom'
+import { categories } from '../data/mockData'
 import ResourceCard from '../components/ResourceCard'
 import CategoryIcon from '../components/CategoryIcon'
-import { Search, Filter, X } from 'lucide-react'
+import SkeletonLoader from '../components/SkeletonLoader'
+import { Search, Filter, X, Loader2, Sparkles } from 'lucide-react'
+import { api } from '../services/api'
 
 const Resources = () => {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [filteredResources, setFilteredResources] = useState(resources)
+  const [resources, setResources] = useState([])
+  const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all')
 
+  // Load resources immediately from mock data
   useEffect(() => {
-    let filtered = resources
+    const loadResources = async () => {
+      setLoading(true)
+      
+      // Load mock data directly (backend not required)
+      const { resources: mockResources } = await import('../data/mockData')
+      
+      // Get user-submitted resources from localStorage
+      const storedResources = JSON.parse(localStorage.getItem('allResources') || '[]')
+      
+      // Combine mock resources with stored resources
+      let allResources = [...mockResources, ...storedResources]
 
-    // Filter by category
-    if (selectedCategory && selectedCategory !== 'all') {
-      filtered = filtered.filter(resource => resource.category === selectedCategory)
+      // Filter by category
+      if (selectedCategory && selectedCategory !== 'all') {
+        allResources = allResources.filter(r => r.category === selectedCategory)
+      }
+
+      // Filter by search query
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase()
+        allResources = allResources.filter(r =>
+          r.title.toLowerCase().includes(query) ||
+          r.description.toLowerCase().includes(query) ||
+          (r.tags && Array.isArray(r.tags) && r.tags.some(tag => tag.toLowerCase().includes(query))) ||
+          (r.source && r.source.toLowerCase().includes(query))
+        )
+      }
+
+      setResources(allResources)
+      setLoading(false)
     }
 
-    // Filter by search query
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase()
-      filtered = filtered.filter(resource =>
-        resource.title.toLowerCase().includes(query) ||
-        resource.description.toLowerCase().includes(query) ||
-        resource.tags.some(tag => tag.toLowerCase().includes(query)) ||
-        resource.source.toLowerCase().includes(query)
-      )
-    }
-
-    setFilteredResources(filtered)
+    loadResources()
   }, [searchQuery, selectedCategory])
 
   const handleCategoryChange = (categoryId) => {
     setSelectedCategory(categoryId)
-    // Update URL without page reload
     const newSearchParams = new URLSearchParams(searchParams)
     if (categoryId === 'all') {
       newSearchParams.delete('category')
@@ -73,19 +90,28 @@ const Resources = () => {
 
               {/* Search Bar */}
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="resource-search">
-                  Search
+                <label className="block text-sm font-semibold text-gray-900 mb-2.5" htmlFor="resource-search">
+                  Search Resources
                 </label>
                 <div className="relative group">
                   <input
                     id="resource-search"
                     type="text"
-                    placeholder="Search resources..."
+                    placeholder="Type to search..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all outline-none"
+                    className="w-full px-4 py-3 pl-11 pr-4 bg-white border-2 border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all outline-none placeholder:text-gray-400 text-gray-900 shadow-sm hover:border-gray-300"
                   />
-                  <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
+                  <Search className="absolute left-3.5 top-3.5 h-5 w-5 text-gray-400 group-focus-within:text-primary-500 transition-colors pointer-events-none" />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-3 top-3.5 p-1 rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -168,39 +194,78 @@ const Resources = () => {
           {/* Main content */}
           <section className="lg:col-span-8 xl:col-span-9">
             {/* Results header */}
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-gray-900">
-                {filteredResources.length} Resource{filteredResources.length !== 1 ? 's' : ''} Found
-              </h2>
-              <div className="hidden sm:block text-sm text-gray-500">
-                Showing {selectedCategory === 'all' ? 'all' : categories.find(c => c.id === selectedCategory)?.name} resources
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 mb-1">
+                  {loading ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="w-5 h-5 animate-spin text-primary-500" />
+                      <span>Loading resources...</span>
+                    </span>
+                  ) : (
+                    <>
+                      <span className="text-primary-600">{resources.length}</span>{' '}
+                      {resources.length === 1 ? 'Resource' : 'Resources'}
+                    </>
+                  )}
+                </h2>
+                {!loading && (
+                  <p className="text-sm text-gray-500">
+                    {selectedCategory === 'all'
+                      ? 'Showing all resources'
+                      : `Filtered by ${categories.find(c => c.id === selectedCategory)?.name}`}
+                  </p>
+                )}
               </div>
+              {resources.length > 0 && !loading && (
+                <div className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-lg border border-gray-200">
+                  <Sparkles className="w-4 h-4 text-primary-500" />
+                  <span>All verified resources</span>
+                </div>
+              )}
             </div>
 
-            {filteredResources.length > 0 ? (
+            {loading ? (
+              <SkeletonLoader count={6} />
+            ) : resources.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredResources.map(resource => (
-                  <div key={resource.id} className="h-full">
-                    <ResourceCard resource={resource} />
+                {resources.map((resource, index) => (
+                  <div
+                    key={resource._id || resource.id}
+                    className="h-full animate-fade-in"
+                    style={{ animationDelay: `${index * 0.05}s` }}
+                  >
+                    <ResourceCard resource={{ ...resource, id: resource._id || resource.id }} />
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center">
-                <div className="text-6xl mb-6">🔍</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">No matches found</h3>
-                <p className="text-gray-600 mb-8 max-w-sm mx-auto">
-                  We couldn't find any resources matching your search. Try adjusting your filters or search terms.
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-16 text-center animate-fade-in">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6">
+                  <Search className="w-10 h-10 text-gray-400" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">No resources found</h3>
+                <p className="text-gray-600 mb-8 max-w-md mx-auto leading-relaxed">
+                  We couldn't find any resources matching your search criteria. Try adjusting your filters or search terms to discover more resources.
                 </p>
-                <button
-                  onClick={() => {
-                    setSearchQuery('')
-                    handleCategoryChange('all')
-                  }}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
-                >
-                  Clear Filters
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <button
+                    onClick={() => {
+                      setSearchQuery('')
+                      handleCategoryChange('all')
+                    }}
+                    className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-semibold rounded-lg shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
+                  >
+                    <X className="w-4 h-4 mr-2" />
+                    Clear All Filters
+                  </button>
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-sm font-semibold rounded-lg shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500 transition-all duration-200"
+                  >
+                    Clear Search
+                  </button>
+                </div>
               </div>
             )}
           </section>
