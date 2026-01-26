@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Plus, ArrowRight, User } from 'lucide-react'
+import { Menu, X, Plus, ArrowRight, User, Search } from 'lucide-react'
 import Button from './Button'
 import { api } from '../services/api'
 
@@ -15,7 +15,7 @@ const Header = () => {
   }, [location])
 
   const isActive = (path) => {
-    return location.pathname === path ? 'text-primary-600 font-semibold bg-primary-50' : 'text-gray-600 hover:text-primary-600 hover:bg-gray-50'
+    return location.pathname === path ? 'text-secondary font-semibold bg-secondary/5' : 'text-text-secondary hover:text-secondary hover:bg-gray-50'
   }
 
   const navLinks = [
@@ -29,12 +29,12 @@ const Header = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:rounded-lg px-2 -mx-2">
-            <div className="w-11 h-11 bg-gradient-to-br from-primary-600 via-primary-500 to-primary-700 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-300">
-              IH
+          <Link to="/resources" className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:rounded-lg px-2 -mx-2">
+            <div className="w-11 h-11 bg-primary rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-all duration-300">
+              <Search className="w-6 h-6" />
             </div>
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 group-hover:from-primary-600 group-hover:to-primary-700 transition-all duration-300">
-              InfoHub
+            <span className="text-xl font-bold text-primary group-hover:text-secondary transition-colors duration-300">
+              Find Here
             </span>
           </Link>
 
@@ -55,9 +55,9 @@ const Header = () => {
           <div className="hidden md:flex items-center gap-3">
             {user ? (
               <>
-                <Link 
-                  to="/profile" 
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-primary-600 hover:bg-gray-50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-text-secondary hover:text-secondary hover:bg-gray-50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
                 >
                   <User className="w-4 h-4" />
                   <span>Profile</span>
@@ -71,9 +71,9 @@ const Header = () => {
               </>
             ) : (
               <>
-                <Link 
-                  to="/auth" 
-                  className="px-4 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-primary-600 hover:bg-gray-50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                <Link
+                  to="/auth"
+                  className="px-4 py-2 rounded-lg text-sm font-semibold text-text-secondary hover:text-secondary hover:bg-gray-50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
                 >
                   Log in
                 </Link>

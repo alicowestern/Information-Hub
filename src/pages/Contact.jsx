@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Button from '../components/Button'
+import { Mail, MessageSquare, Clock, Send, CheckCircle2, MapPin } from 'lucide-react'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ const Contact = () => {
   })
 
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (e) => {
     setFormData({
@@ -20,147 +22,186 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Since this is frontend-only, we just simulate a submission
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
+    setIsSubmitting(true)
+
+    // Simulate API call
     setTimeout(() => {
-      setSubmitted(false)
-      setFormData({ name: '', email: '', subject: '', message: '' })
-    }, 3000)
+      console.log('Form submitted:', formData)
+      setSubmitted(true)
+      setIsSubmitting(false)
+
+      // Reset form after a delay
+      setTimeout(() => {
+        setSubmitted(false)
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      }, 5000)
+    }, 1500)
   }
 
+  const contactInfo = [
+    {
+      icon: <Mail className="w-5 h-5" />,
+      title: 'Email Us',
+      detail: 'support@findhere.com',
+      description: 'Our team is here to help you with any queries.'
+    },
+    {
+      icon: <MessageSquare className="w-5 h-5" />,
+      title: 'Suggestions',
+      detail: 'feedback@findhere.com',
+      description: 'We love hearing your ideas for new features.'
+    },
+    {
+      icon: <Clock className="w-5 h-5" />,
+      title: 'Response Time',
+      detail: 'Within 24 Hours',
+      description: 'We strive to respond as quickly as possible.'
+    }
+  ]
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 text-white py-16">
-        <div className="container-custom">
+      <section className="bg-primary text-white py-24 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-secondary rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent rounded-full blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
-            <p className="text-xl text-primary-100">
-              Have questions, suggestions, or feedback? We'd love to hear from you!
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Connect with Us</h1>
+            <p className="text-xl text-gray-300 font-light">
+              Have suggestions or feedback? Our community grows through your input.
             </p>
           </div>
         </div>
       </section>
 
-      <div className="container-custom py-12">
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-white rounded-lg shadow-md p-8">
-            {submitted ? (
-              <div className="text-center py-8">
-                <div className="text-6xl mb-4">✅</div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">Thank You!</h2>
-                <p className="text-gray-600 mb-4">
-                  Your message has been received. We'll get back to you soon.
-                </p>
-                <p className="text-sm text-gray-500">
-                  Note: This is a demo form. In a real application, this would send an email.
-                </p>
+      <div className="container-custom py-20 -mt-10 relative z-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          {/* Contact Info Sidebar */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+              <h2 className="text-2xl font-bold text-primary mb-8">Get in Touch</h2>
+              <div className="space-y-8">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+                      {info.icon}
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-primary text-sm uppercase tracking-wider">{info.title}</h3>
+                      <p className="text-secondary font-semibold mb-1">{info.detail}</p>
+                      <p className="text-text-secondary text-sm leading-relaxed">{info.description}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ) : (
-              <>
-                <h2 className="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                      Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                      placeholder="Your name"
-                    />
-                  </div>
+            </div>
+          </div>
 
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                      Email *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                      placeholder="your.email@example.com"
-                    />
+          {/* Contact Form */}
+          <div className="lg:col-span-8">
+            <div className="bg-white rounded-2xl shadow-xl shadow-primary/5 border border-gray-100 p-8 md:p-12">
+              {submitted ? (
+                <div className="text-center py-12 animate-fade-in">
+                  <div className="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle2 className="w-10 h-10" />
                   </div>
-
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                      Subject *
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      required
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                      placeholder="What's this about?"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                      Message *
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={6}
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
-                      placeholder="Tell us what's on your mind..."
-                    />
-                  </div>
-
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                    <p className="text-sm text-yellow-800">
-                      <strong>Note:</strong> This is a frontend-only demo. Form submissions are not 
-                      actually sent. In a production application, this form would connect to a backend service.
+                  <h2 className="text-3xl font-bold text-primary mb-4">Message Sent!</h2>
+                  <p className="text-text-secondary text-lg mb-8 max-w-md mx-auto">
+                    Thank you for your feedback. Our team has received your message and will get back to you shortly.
+                  </p>
+                  <Button variant="outline" onClick={() => setSubmitted(false)}>
+                    Send another message
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-10">
+                    <h2 className="text-3xl font-bold text-primary mb-3">Send a Message</h2>
+                    <p className="text-text-secondary leading-relaxed">
+                      Fill out the form below and we'll get back to you as soon as we can.
                     </p>
                   </div>
 
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    className="w-full sm:w-auto"
-                  >
-                    Send Message
-                  </Button>
-                </form>
-              </>
-            )}
-          </div>
+                  <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
+                    <div className="space-y-2">
+                      <label htmlFor="name" className="text-sm font-bold text-primary ml-1">Full Name</label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none text-primary"
+                        placeholder="e.g. John Doe"
+                      />
+                    </div>
 
-          {/* Additional Info */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-lg shadow-md p-6 text-center">
-              <div className="text-4xl mb-3">📧</div>
-              <h3 className="font-semibold text-gray-800 mb-2">Email</h3>
-              <p className="text-gray-600 text-sm">contact@informationhub.com</p>
-            </div>
-            <div className="bg-white rounded-lg shadow-md p-6 text-center">
-              <div className="text-4xl mb-3">⏰</div>
-              <h3 className="font-semibold text-gray-800 mb-2">Response Time</h3>
-              <p className="text-gray-600 text-sm">Usually within 24-48 hours</p>
-            </div>
-            <div className="bg-white rounded-lg shadow-md p-6 text-center">
-              <div className="text-4xl mb-3">💬</div>
-              <h3 className="font-semibold text-gray-800 mb-2">Feedback</h3>
-              <p className="text-gray-600 text-sm">We value your input!</p>
+                    <div className="space-y-2">
+                      <label htmlFor="email" className="text-sm font-bold text-primary ml-1">Email Address</label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none text-primary"
+                        placeholder="john@example.com"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2 space-y-2">
+                      <label htmlFor="subject" className="text-sm font-bold text-primary ml-1">Subject</label>
+                      <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        required
+                        value={formData.subject}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none text-primary"
+                        placeholder="How can we help?"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2 space-y-2">
+                      <label htmlFor="message" className="text-sm font-bold text-primary ml-1">Message / Suggestions</label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        required
+                        rows={6}
+                        value={formData.message}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none text-primary resize-none"
+                        placeholder="Tell us what's on your mind..."
+                      />
+                    </div>
+
+                    <div className="md:col-span-2 pt-4">
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="lg"
+                        className="w-full md:w-auto min-w-[200px] h-14"
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? 'Sending...' : (
+                          <>
+                            <span>Send Message</span>
+                            <Send className="ml-2 w-4 h-4" />
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </form>
+                </>
+              )}
             </div>
           </div>
         </div>

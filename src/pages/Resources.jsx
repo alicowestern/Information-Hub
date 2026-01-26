@@ -18,13 +18,13 @@ const Resources = () => {
   useEffect(() => {
     const loadResources = async () => {
       setLoading(true)
-      
+
       // Load mock data directly (backend not required)
       const { resources: mockResources } = await import('../data/mockData')
-      
+
       // Get user-submitted resources from localStorage
       const storedResources = JSON.parse(localStorage.getItem('allResources') || '[]')
-      
+
       // Combine mock resources with stored resources
       let allResources = [...mockResources, ...storedResources]
 
@@ -63,12 +63,12 @@ const Resources = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Top band */}
       <div className="border-b border-gray-200 bg-white">
         <div className="container-custom py-12 md:py-16">
           <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 tracking-tight">
               Resource Library
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl leading-relaxed">
@@ -124,8 +124,8 @@ const Resources = () => {
                   <button
                     onClick={() => handleCategoryChange('all')}
                     className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${selectedCategory === 'all'
-                        ? 'bg-primary-50 text-primary-700'
-                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ? 'bg-primary-50 text-primary-700'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                       }`}
                   >
                     All Categories
@@ -135,13 +135,13 @@ const Resources = () => {
                       key={category.id}
                       onClick={() => handleCategoryChange(category.id)}
                       className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${selectedCategory === category.id
-                          ? 'bg-primary-50 text-primary-700 shadow-sm ring-1 ring-primary-100'
-                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                        ? 'bg-secondary/10 text-secondary shadow-sm ring-1 ring-secondary/20'
+                        : 'text-text-secondary hover:bg-gray-50 hover:text-primary'
                         }`}
                     >
-                      <span className={`w-6 h-6 rounded-md flex items-center justify-center ${selectedCategory === category.id ? 'bg-primary-100' : 'bg-gray-100'
+                      <span className={`w-6 h-6 rounded-md flex items-center justify-center ${selectedCategory === category.id ? 'bg-secondary/20' : 'bg-gray-100'
                         } transition-colors`}>
-                        <CategoryIcon name={category.icon} className={`w-3.5 h-3.5 ${selectedCategory === category.id ? 'text-primary-600' : 'text-gray-500'
+                        <CategoryIcon name={category.icon} className={`w-3.5 h-3.5 ${selectedCategory === category.id ? 'text-secondary' : 'text-text-secondary'
                           }`} />
                       </span>
                       {category.name}
@@ -204,7 +204,7 @@ const Resources = () => {
                     </span>
                   ) : (
                     <>
-                      <span className="text-primary-600">{resources.length}</span>{' '}
+                      <span className="text-secondary font-mono">{resources.length}</span>{' '}
                       {resources.length === 1 ? 'Resource' : 'Resources'}
                     </>
                   )}

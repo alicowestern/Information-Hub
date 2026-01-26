@@ -4,13 +4,17 @@ import { GraduationCap, Code2, Rocket, BookOpen, Sparkles, LayoutGrid, Search, L
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 text-white py-20">
-        <div className="container-custom">
+      <section className="bg-primary text-white py-24 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-secondary rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent rounded-full blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">About Information Hub</h1>
-            <p className="text-xl text-primary-100">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">About Us</h1>
+            <p className="text-xl text-gray-300 font-light">
               Your centralized platform for discovering high-quality learning resources
             </p>
           </div>
@@ -21,9 +25,9 @@ const About = () => {
         <div className="max-w-4xl mx-auto">
           {/* Purpose Section */}
           <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Purpose</h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-4">
-              Information Hub was created to solve a common problem: finding reliable, high-quality
+            <h2 className="text-3xl font-bold text-primary mb-4">Our Purpose</h2>
+            <p className="text-text-secondary text-lg leading-relaxed mb-4">
+              Find Here was created to solve a common problem: finding reliable, high-quality
               learning resources in the vast sea of online content. We curate and organize the best
               articles, videos, courses, and tools so you can focus on learning instead of searching.
             </p>
@@ -37,31 +41,31 @@ const About = () => {
           <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-8">Who Is This For?</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-6 bg-primary-50 rounded-xl border border-primary-100">
-                <div className="w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center mb-4">
+              <div className="p-6 bg-primary/5 rounded-xl border border-primary/10">
+                <div className="w-12 h-12 bg-primary text-white rounded-lg flex items-center justify-center mb-4 shadow-md">
                   <GraduationCap className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Students</h3>
-                <p className="text-gray-600">
+                <h3 className="text-xl font-bold text-primary mb-2">Students</h3>
+                <p className="text-text-secondary">
                   Whether you're in high school, college, or pursuing self-education,
                   find resources that match your learning style and goals.
                 </p>
               </div>
-              <div className="p-6 bg-secondary-50 rounded-xl border border-secondary-100">
-                <div className="w-12 h-12 bg-secondary-100 text-secondary-600 rounded-lg flex items-center justify-center mb-4">
+              <div className="p-6 bg-secondary/5 rounded-xl border border-secondary/10">
+                <div className="w-12 h-12 bg-secondary text-white rounded-lg flex items-center justify-center mb-4 shadow-md">
                   <Code2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Developers</h3>
-                <p className="text-gray-600">
+                <h3 className="text-xl font-bold text-primary mb-2">Developers</h3>
+                <p className="text-text-secondary">
                   Stay updated with the latest technologies, frameworks, and best practices
                   in software development.
                 </p>
               </div>
-              <div className="p-6 bg-warning-50 rounded-xl border border-warning-100">
-                <div className="w-12 h-12 bg-warning-100 text-warning-600 rounded-lg flex items-center justify-center mb-4">
+              <div className="p-6 bg-accent/5 rounded-xl border border-accent/10">
+                <div className="w-12 h-12 bg-accent text-white rounded-lg flex items-center justify-center mb-4 shadow-md">
                   <Rocket className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Career Changers</h3>
+                <h3 className="text-xl font-bold text-primary mb-2">Career Changers</h3>
                 <p className="text-gray-600">
                   Transitioning into tech? Find structured learning paths and resources
                   to help you make the switch.
@@ -139,7 +143,7 @@ const About = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-1">Free to Use</h3>
                   <p className="text-gray-600">
-                    Information Hub is completely free. No accounts, no subscriptions,
+                    Find Here is completely free. No accounts, no subscriptions,
                     no hidden costs. Just quality resources at your fingertips.
                   </p>
                 </div>
@@ -148,17 +152,19 @@ const About = () => {
           </section>
 
           {/* CTA Section */}
-          <section className="bg-primary-600 rounded-2xl shadow-xl shadow-primary-500/20 p-8 md:p-12 text-white text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -ml-16 -mb-16 blur-2xl"></div>
+          <section className="bg-primary rounded-2xl p-8 md:p-12 text-white text-center relative overflow-hidden">
+            <div className="absolute inset-0 opacity-20 pointer-events-none">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-secondary rounded-full blur-3xl"></div>
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent rounded-full blur-3xl"></div>
+            </div>
 
             <div className="relative z-10">
-              <h2 className="text-3xl font-bold mb-4">Ready to Start Learning?</h2>
-              <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+              <h2 className="text-3xl font-bold mb-4 tracking-tight">Ready to Start Learning?</h2>
+              <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto font-light">
                 Explore our curated collection of learning resources today.
               </p>
               <Link to="/resources">
-                <Button variant="secondary" size="lg" className="h-12 px-8 shadow-lg">
+                <Button variant="secondary" size="lg" className="h-14 px-10">
                   Browse Resources
                 </Button>
               </Link>

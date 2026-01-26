@@ -71,7 +71,7 @@ const ShareResource = () => {
         allResources.push(newResource)
         localStorage.setItem('allResources', JSON.stringify(allResources))
       }
-      
+
       setIsSubmitted(true)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
@@ -124,18 +124,18 @@ const ShareResource = () => {
   }
 
   return (
-    <div className="py-12 md:py-20 bg-gray-50">
+    <div className="py-12 md:py-24 bg-background">
       <div className="container-custom max-w-2xl">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        <div className="text-center mb-12">
+          <h1 className="text-3xl md:text-5xl font-bold text-primary mb-4 tracking-tight">
             Share a Resource
           </h1>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-text-secondary font-light">
             Know a great article, course, or tool? Share it with the community.
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-10">
+        <div className="bg-white rounded-2xl shadow-xl shadow-primary/5 border border-gray-100 p-8 md:p-12 mb-12">
           {!user ? (
             <div className="text-center py-8">
               <AlertCircle className="w-12 h-12 text-warning-500 mx-auto mb-4" />
@@ -173,7 +173,7 @@ const ShareResource = () => {
                     value={formData.title}
                     onChange={handleChange}
                     placeholder="e.g. The Complete Guide to Flexbox"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
                   />
                 </div>
 
@@ -189,7 +189,7 @@ const ShareResource = () => {
                     value={formData.url}
                     onChange={handleChange}
                     placeholder="https://..."
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
                   />
                 </div>
 
@@ -204,7 +204,7 @@ const ShareResource = () => {
                       required
                       value={formData.category}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none bg-white transition-all"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none bg-white transition-all"
                     >
                       <option value="">Select a category</option>
                       {categories.map(cat => (
@@ -222,7 +222,7 @@ const ShareResource = () => {
                       name="type"
                       value={formData.type}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none bg-white transition-all"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none bg-white transition-all"
                     >
                       <option>Article</option>
                       <option>Video</option>
@@ -245,7 +245,7 @@ const ShareResource = () => {
                     value={formData.description}
                     onChange={handleChange}
                     placeholder="Why is this resource useful?"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all resize-none"
                   />
                 </div>
 
@@ -263,6 +263,22 @@ const ShareResource = () => {
               </form>
             </>
           )}
+        </div>
+
+        {/* Suggestion / Contact Section */}
+        <div className="bg-secondary/5 rounded-2xl p-8 border border-secondary/10 flex flex-col md:flex-row items-center justify-between gap-6 animate-fade-in">
+          <div className="text-center md:text-left">
+            <h3 className="text-xl font-bold text-primary mb-2">Can't find a category?</h3>
+            <p className="text-text-secondary text-sm leading-relaxed">
+              If you have suggestions for new categories or want to provide feedback on the platform,
+              we'd love to hear from you.
+            </p>
+          </div>
+          <Link to="/contact">
+            <Button variant="secondary" className="whitespace-nowrap shadow-md">
+              Send Suggestion
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
