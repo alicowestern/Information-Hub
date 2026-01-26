@@ -3,32 +3,49 @@ import { categories, resources } from '../data/mockData'
 import CategoryCard from '../components/CategoryCard'
 import ResourceCard from '../components/ResourceCard'
 import Button from '../components/Button'
+import { ArrowRight, Sparkles } from 'lucide-react'
 
 const Home = () => {
-  const featuredResources = resources.filter(resource => resource.featured)
+  const featuredResources = resources.filter(resource => resource.featured).slice(0, 3)
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 text-white py-20">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              Welcome to Information Hub
+      {/* Modern Hero Section */}
+      <section className="relative overflow-hidden pt-20 pb-32">
+        {/* Background Gradients */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 bg-gray-50">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-200/50 rounded-full blur-3xl opacity-50 mix-blend-multiply animate-pulse" />
+          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary-200/50 rounded-full blur-3xl opacity-50 mix-blend-multiply animate-pulse delay-1000" />
+        </div>
+
+        <div className="container-custom relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm mb-8 animate-fade-in">
+              <Sparkles className="w-4 h-4 text-warning-500" />
+              <span className="text-sm font-medium text-gray-600">The #1 curated tech resource platform</span>
+            </div>
+
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 tracking-tight text-gray-900 animate-slide-up">
+              Master your craft with <br />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-secondary-600">
+                verified resources
+              </span>
             </h1>
-            <p className="text-xl md:text-2xl mb-8 text-primary-100">
-              Your centralized platform for high-quality learning resources.
-              Curated articles, videos, courses, and tools for students and developers.
+
+            <p className="text-xl md:text-2xl mb-12 text-gray-600 max-w-2xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>
+              Stop wasting time searching. Access the best articles, courses, and tools, curated by experts and verified by the community.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style={{ animationDelay: '0.2s' }}>
               <Link to="/resources">
-                <Button variant="secondary" size="lg">
-                  Explore Resources
+                <Button variant="primary" size="lg" className="h-14 px-8 text-lg shadow-xl shadow-primary-500/20 hover:shadow-2xl hover:shadow-primary-500/30 transition-all">
+                  Explore Library
+                  <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Link to="/about">
-                <Button variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white/20">
-                  Learn More
+              <Link to="/share-resource">
+                <Button variant="secondary" size="lg" className="h-14 px-8 text-lg bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 shadow-sm">
+                  Submit Resource
                 </Button>
               </Link>
             </div>
@@ -36,18 +53,53 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="py-16 bg-white">
+      {/* Featured Resources Section */}
+      <section className="py-24 bg-white/50 backdrop-blur-sm">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">
+          <div className="flex items-end justify-between mb-12">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                Featured Verified Resources
+              </h2>
+              <p className="text-lg text-gray-600 max-w-xl">
+                Hand-picked high-quality resources to accelerate your learning.
+              </p>
+            </div>
+            <Link to="/resources" className="hidden md:inline-flex items-center font-medium text-primary-600 hover:text-primary-700">
+              View all resources <ArrowRight className="ml-1 w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {featuredResources.map(resource => (
+              <div key={resource.id} className="h-full">
+                <ResourceCard resource={resource} />
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center md:hidden">
+            <Link to="/resources">
+              <Button variant="outline" size="lg" className="w-full">
+                View All Resources
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Section */}
+      <section className="py-24 bg-gray-50 border-t border-gray-200">
+        <div className="container-custom">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Explore by Category
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Browse learning resources organized by topic. Find exactly what you need to advance your skills.
+              Browse learning resources organized by topic. Find exactly what you need.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map(category => (
               <CategoryCard key={category.id} category={category} />
@@ -56,46 +108,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Featured Resources Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">
-              Featured Resources
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Hand-picked high-quality resources to get you started on your learning journey.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {featuredResources.map(resource => (
-              <ResourceCard key={resource.id} resource={resource} />
-            ))}
-          </div>
-          
-          <div className="text-center">
-            <Link to="/resources">
-              <Button variant="primary" size="lg">
-                View All Resources
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
-      <section className="py-16 bg-primary-600 text-white">
-        <div className="container-custom text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready to Start Learning?
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary-900 -z-10">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-500/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary-600/20 rounded-full blur-3xl" />
+        </div>
+
+        <div className="container-custom text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white tracking-tight">
+            Ready to contribute?
           </h2>
-          <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Discover thousands of curated resources to help you grow as a developer and student.
+          <p className="text-xl text-primary-100 mb-10 max-w-2xl mx-auto">
+            Join thousands of developers sharing knowledge. Submit a resource today and help the community grow.
           </p>
-          <Link to="/resources">
-            <Button variant="secondary" size="lg">
-              Browse All Resources
+          <Link to="/share-resource">
+            <Button variant="secondary" size="lg" className="h-14 px-10 text-lg bg-white text-primary-900 hover:bg-gray-50 border-none shadow-xl">
+              Share a Resource
             </Button>
           </Link>
         </div>

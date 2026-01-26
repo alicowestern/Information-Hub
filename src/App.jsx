@@ -6,17 +6,21 @@ import Resources from './pages/Resources'
 import ResourceDetails from './pages/ResourceDetails'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import ShareResource from './pages/ShareResource'
+import LoginSignup from './pages/LoginSignup'
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-gray-50 font-sans text-gray-900">
         <Header />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/resources/:id" element={<ResourceDetails />} />
+            <Route path="/share-resource" element={<ShareResource />} />
+            <Route path="/auth" element={<LoginSignup />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>

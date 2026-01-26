@@ -1,26 +1,37 @@
 import { Link } from 'react-router-dom'
 import CategoryIcon from './CategoryIcon'
+import { ArrowRight } from 'lucide-react'
 
 const CategoryCard = ({ category }) => {
   return (
     <Link
       to={`/resources?category=${category.id}`}
-      className="block bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-200 hover:border-primary-300 group"
+      className="group block h-full"
     >
-      <div className="flex items-center space-x-4">
-        <div className={`${category.color} w-16 h-16 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-          <CategoryIcon name={category.icon} className="h-8 w-8 text-white" />
-        </div>
-        <div className="flex-1">
-          <h3 className="text-xl font-bold text-gray-800 mb-1 group-hover:text-primary-600 transition-colors">
+      <div className="h-full p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-glass-hover hover:border-primary-100 transition-all duration-300 relative overflow-hidden group-hover:-translate-y-1">
+        {/* Background Decorative Element */}
+        <div className={`absolute -right-6 -top-6 w-24 h-24 rounded-full opacity-5 ${category.color} blur-2xl group-hover:scale-150 transition-transform duration-500`} />
+
+        <div className="relative z-10">
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-sm ${category.color} bg-opacity-10 group-hover:scale-110 transition-transform duration-300`}>
+            {/* Use text color instead of bg color for the icon */}
+            <CategoryIcon
+              name={category.icon}
+              className={`w-7 h-7 ${category.color.replace('bg-', 'text-')}`}
+            />
+          </div>
+
+          <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
             {category.name}
           </h3>
-          <p className="text-gray-600 text-sm">
+
+          <p className="text-gray-500 mb-6 line-clamp-2">
             {category.description}
           </p>
-        </div>
-        <div className="text-primary-600 group-hover:translate-x-1 transition-transform duration-300">
-          →
+
+          <div className="flex items-center text-primary-600 font-medium group-hover:translate-x-1 transition-transform">
+            Browse Resources <ArrowRight className="ml-2 w-4 h-4" />
+          </div>
         </div>
       </div>
     </Link>

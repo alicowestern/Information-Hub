@@ -5,6 +5,13 @@ import {
   Globe,
   ShieldCheck,
   Smartphone,
+  Database,
+  Layout,
+  Terminal,
+  Cpu,
+  BookOpen,
+  PenTool,
+  Server
 } from 'lucide-react'
 
 const ICONS = {
@@ -14,10 +21,24 @@ const ICONS = {
   Globe,
   ShieldCheck,
   Smartphone,
+  Database,
+  Layout,
+  Terminal,
+  Cpu,
+  BookOpen,
+  PenTool,
+  Server,
+  'cs-basics': Terminal,
+  development: Code2,
+  'data-science': Database,
+  design: PenTool,
+  deployment: Cloud,
+  career: Globe,
 }
 
 export default function CategoryIcon({ name, className = 'h-6 w-6' }) {
-  const Icon = ICONS[name] || Code2
+  // Check if name exists in ICONS directly or if it maps to a specific category key
+  const Icon = ICONS[name] || ICONS[name?.toLowerCase()] || Code2
   return <Icon className={className} aria-hidden="true" />
 }
 

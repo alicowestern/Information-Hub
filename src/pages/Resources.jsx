@@ -3,9 +3,10 @@ import { useSearchParams, Link } from 'react-router-dom'
 import { resources, categories } from '../data/mockData'
 import ResourceCard from '../components/ResourceCard'
 import CategoryIcon from '../components/CategoryIcon'
+import { Search, Filter, X } from 'lucide-react'
 
 const Resources = () => {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [filteredResources, setFilteredResources] = useState(resources)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all')
@@ -41,20 +42,20 @@ const Resources = () => {
     } else {
       newSearchParams.set('category', categoryId)
     }
-    window.history.replaceState({}, '', `${window.location.pathname}?${newSearchParams.toString()}`)
+    setSearchParams(newSearchParams)
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Top band */}
-      <div className="border-b bg-gradient-to-b from-white to-gray-50">
-        <div className="container-custom py-10">
+      <div className="border-b border-gray-200 bg-white">
+        <div className="container-custom py-12 md:py-16">
           <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 tracking-tight">
-              Resources
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+              Resource Library
             </h1>
-            <p className="text-lg text-gray-600">
-              Find articles, videos, courses, and tools by topic. When you click a resource, we’ll send you to the official source.
+            <p className="text-lg text-gray-600 max-w-2xl leading-relaxed">
+              Explore our collection of verified articles, courses, and tools. Filter by category or search to find exactly what you need to level up.
             </p>
           </div>
         </div>
@@ -63,76 +64,60 @@ const Resources = () => {
       <div className="container-custom py-8">
         <div className="lg:grid lg:grid-cols-12 lg:gap-10">
           {/* Sidebar filters */}
-          <aside className="lg:col-span-4 xl:col-span-3">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 lg:sticky lg:top-24">
-              <div className="mb-4">
-                <h2 className="text-base font-semibold text-gray-900">Search & filter</h2>
-                <p className="text-sm text-gray-500 mt-1">
-                  Narrow things down, or leave it open and scroll.
-                </p>
+          <aside className="lg:col-span-4 xl:col-span-3 mb-8 lg:mb-0">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:sticky lg:top-28">
+              <div className="flex items-center gap-2 mb-6">
+                <Filter className="w-5 h-5 text-gray-400" />
+                <h2 className="text-base font-semibold text-gray-900">Filters</h2>
               </div>
 
               {/* Search Bar */}
-              <div className="mb-4">
+              <div className="mb-6">
                 <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="resource-search">
                   Search
                 </label>
-                <div className="relative">
+                <div className="relative group">
                   <input
                     id="resource-search"
                     type="text"
-                    placeholder="Keyword, tag, or site (React, AWS, MDN)..."
+                    placeholder="Search resources..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all outline-none"
                   />
-                  <svg
-                    className="absolute left-3 top-3.5 h-5 w-5 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
+                  <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
                 </div>
               </div>
 
               {/* Topic Filter */}
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="topic-filter">
-                  Topic
+              <div className="mb-6">
+                <label className="block text-sm font-medium text-gray-700 mb-3">
+                  Categories
                 </label>
-                <select
-                  id="topic-filter"
-                  value={selectedCategory}
-                  onChange={(e) => handleCategoryChange(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white"
-                >
-                  <option value="all">All topics</option>
+                <div className="space-y-1">
+                  <button
+                    onClick={() => handleCategoryChange('all')}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${selectedCategory === 'all'
+                        ? 'bg-primary-50 text-primary-700'
+                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      }`}
+                  >
+                    All Categories
+                  </button>
                   {categories.map(category => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Quick topics */}
-              <div className="mb-4">
-                <p className="text-sm font-medium text-gray-700 mb-2">Quick topics</p>
-                <div className="flex flex-wrap gap-2">
-                  {categories.slice(0, 5).map((category) => (
                     <button
                       key={category.id}
-                      type="button"
                       onClick={() => handleCategoryChange(category.id)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500 ${
-                        selectedCategory === category.id
-                          ? 'border-primary-200 bg-primary-50 text-primary-800'
-                          : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
-                      }`}
+                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${selectedCategory === category.id
+                          ? 'bg-primary-50 text-primary-700 shadow-sm ring-1 ring-primary-100'
+                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                        }`}
                     >
-                      <CategoryIcon name={category.icon} className="h-4 w-4" />
+                      <span className={`w-6 h-6 rounded-md flex items-center justify-center ${selectedCategory === category.id ? 'bg-primary-100' : 'bg-gray-100'
+                        } transition-colors`}>
+                        <CategoryIcon name={category.icon} className={`w-3.5 h-3.5 ${selectedCategory === category.id ? 'text-primary-600' : 'text-gray-500'
+                          }`} />
+                      </span>
                       {category.name}
                     </button>
                   ))}
@@ -141,130 +126,80 @@ const Resources = () => {
 
               {/* Active Filters Display */}
               {(selectedCategory !== 'all' || searchQuery) && (
-                <div className="pt-4 border-t border-gray-200">
+                <div className="pt-6 border-t border-gray-100">
                   <div className="flex flex-wrap gap-2">
                     {selectedCategory !== 'all' && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary-100 text-primary-800">
-                        Topic: {categories.find(c => c.id === selectedCategory)?.name}
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary-700 border border-primary-100">
+                        {categories.find(c => c.id === selectedCategory)?.name}
                         <button
                           onClick={() => handleCategoryChange('all')}
-                          className="ml-2 hover:text-primary-600"
-                          aria-label="Clear topic filter"
+                          className="ml-1.5 hover:text-primary-900"
                         >
-                          ×
+                          <X className="w-3 h-3" />
                         </button>
                       </span>
                     )}
                     {searchQuery && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-800">
-                        Match: "{searchQuery}"
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
+                        "{searchQuery}"
                         <button
                           onClick={() => setSearchQuery('')}
-                          className="ml-2 hover:text-gray-600"
-                          aria-label="Clear search"
+                          className="ml-1.5 hover:text-gray-900"
                         >
-                          ×
+                          <X className="w-3 h-3" />
                         </button>
                       </span>
                     )}
                   </div>
+                  <button
+                    onClick={() => {
+                      setSearchQuery('')
+                      handleCategoryChange('all')
+                    }}
+                    className="mt-4 text-xs font-medium text-gray-500 hover:text-gray-900 underline underline-offset-2"
+                  >
+                    Clear all filters
+                  </button>
                 </div>
               )}
-
-              {/* Product intent */}
-              <div className="mt-5 pt-5 border-t border-gray-200">
-                <h3 className="text-sm font-semibold text-gray-900">Why this exists</h3>
-                <p className="text-sm text-gray-600 mt-2">
-                  The internet is noisy. This is a short list of solid resources that point to the official source—no reposts, no paywalls surprise.
-                </p>
-
-                <div className="mt-4 space-y-3">
-                  <div className="rounded-lg bg-gray-50 border border-gray-200 p-3">
-                    <p className="text-sm text-gray-700">
-                      <span className="font-semibold">Save for later</span>: bookmarking is on the roadmap. For now, open a resource and keep the tab, or copy the link.
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg bg-primary-50 border border-primary-100 p-3">
-                    <p className="text-sm text-gray-700">
-                      <span className="font-semibold">Add to the list</span>: found something great?{' '}
-                      <Link to="/contact" className="text-primary-700 hover:text-primary-800 font-medium underline underline-offset-2">
-                        Send a suggestion
-                      </Link>
-                      . We’re aiming for quality over quantity.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
           </aside>
 
           {/* Main content */}
-          <section className="mt-8 lg:mt-0 lg:col-span-8 xl:col-span-9">
+          <section className="lg:col-span-8 xl:col-span-9">
             {/* Results header */}
-            <div className="flex items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="text-gray-600">
-                  <span className="font-semibold text-gray-900">{filteredResources.length}</span> result{filteredResources.length !== 1 ? 's' : ''}
-                </p>
-                <p className="text-sm text-gray-500 mt-1">
-                  Tip: open a resource for the full write-up and the official link. Saving for later is coming.
-                </p>
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-bold text-gray-900">
+                {filteredResources.length} Resource{filteredResources.length !== 1 ? 's' : ''} Found
+              </h2>
+              <div className="hidden sm:block text-sm text-gray-500">
+                Showing {selectedCategory === 'all' ? 'all' : categories.find(c => c.id === selectedCategory)?.name} resources
               </div>
             </div>
 
             {filteredResources.length > 0 ? (
-              <>
-                {/* Featured section (visual hierarchy) */}
-                {filteredResources.some(r => r.featured) && (
-                  <div className="mb-10">
-                    <div className="flex items-baseline justify-between gap-4 mb-4">
-                      <h2 className="text-lg font-semibold text-gray-900">Featured</h2>
-                      <p className="text-sm text-gray-500">Good starting points if you’re not sure where to begin.</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {filteredResources
-                        .filter(r => r.featured)
-                        .map(resource => (
-                          <div key={resource.id} className="md:odd:translate-y-2">
-                            <ResourceCard resource={resource} />
-                          </div>
-                        ))}
-                    </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {filteredResources.map(resource => (
+                  <div key={resource.id} className="h-full">
+                    <ResourceCard resource={resource} />
                   </div>
-                )}
-
-                {/* Regular resources */}
-                <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-gray-900">All results</h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {filteredResources
-                    .filter(r => !r.featured)
-                    .map(resource => (
-                      <div key={resource.id} className="xl:odd:translate-y-1">
-                        <ResourceCard resource={resource} />
-                      </div>
-                    ))}
-                </div>
-              </>
+                ))}
+              </div>
             ) : (
-              <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-12 text-center">
-                <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">We couldn’t find a match</h3>
-                <p className="text-gray-600 mb-6">
-                  Try a different keyword, or switch the topic filter back to “All topics”. If you’re stuck, clear everything and browse.
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center">
+                <div className="text-6xl mb-6">🔍</div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">No matches found</h3>
+                <p className="text-gray-600 mb-8 max-w-sm mx-auto">
+                  We couldn't find any resources matching your search. Try adjusting your filters or search terms.
                 </p>
                 <button
                   onClick={() => {
                     setSearchQuery('')
                     handleCategoryChange('all')
                   }}
-                  className="text-primary-600 hover:text-primary-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
                 >
-                  Reset search and filters
+                  Clear Filters
                 </button>
               </div>
             )}

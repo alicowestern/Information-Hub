@@ -55,7 +55,8 @@ export const resources = [
     source: 'react.dev',
     url: 'https://react.dev',
     featured: true,
-    tags: ['React', 'JavaScript', 'Frontend']
+    tags: ['React', 'JavaScript', 'Frontend'],
+    status: 'verified'
   },
   {
     id: '2',
@@ -66,7 +67,8 @@ export const resources = [
     source: 'freecodecamp.org',
     url: 'https://www.freecodecamp.org',
     featured: true,
-    tags: ['Full Stack', 'Free', 'Certification']
+    tags: ['Full Stack', 'Free', 'Certification'],
+    status: 'verified'
   },
   {
     id: '3',
@@ -77,7 +79,8 @@ export const resources = [
     source: 'aws.amazon.com',
     url: 'https://aws.amazon.com/training/',
     featured: true,
-    tags: ['AWS', 'Cloud', 'Certification']
+    tags: ['AWS', 'Cloud', 'Certification'],
+    status: 'verified'
   },
   {
     id: '4',
@@ -88,7 +91,8 @@ export const resources = [
     source: 'fast.ai',
     url: 'https://www.fast.ai',
     featured: true,
-    tags: ['Deep Learning', 'ML', 'Python']
+    tags: ['Deep Learning', 'ML', 'Python'],
+    status: 'verified'
   },
   {
     id: '5',
@@ -99,7 +103,8 @@ export const resources = [
     source: 'owasp.org',
     url: 'https://owasp.org/www-project-top-ten/',
     featured: false,
-    tags: ['Security', 'Web Security', 'Best Practices']
+    tags: ['Security', 'Web Security', 'Best Practices'],
+    status: 'verified'
   },
   {
     id: '6',
@@ -110,7 +115,8 @@ export const resources = [
     source: 'developer.mozilla.org',
     url: 'https://developer.mozilla.org',
     featured: false,
-    tags: ['Web', 'Documentation', 'Reference']
+    tags: ['Web', 'Documentation', 'Reference'],
+    status: 'verified'
   },
   {
     id: '7',
