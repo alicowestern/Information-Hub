@@ -76,4 +76,30 @@ export const api = {
         if (!response.ok) throw new Error('Failed to fetch user resources');
         return response.json();
     },
+    // Admin
+    getPendingResources: async () => {
+        const response = await fetch(`${API_URL}/resources/pending`, {
+            headers: getHeaders(),
+        });
+        if (!response.ok) throw new Error('Failed to fetch pending resources');
+        return response.json();
+    },
+
+    verifyResource: async (id) => {
+        const response = await fetch(`${API_URL}/resources/${id}/verify`, {
+            method: 'PATCH',
+            headers: getHeaders(),
+        });
+        if (!response.ok) throw new Error('Failed to verify resource');
+        return response.json();
+    },
+
+    deleteResource: async (id) => {
+        const response = await fetch(`${API_URL}/resources/${id}`, {
+            method: 'DELETE',
+            headers: getHeaders(),
+        });
+        if (!response.ok) throw new Error('Failed to delete resource');
+        return response.json();
+    },
 };

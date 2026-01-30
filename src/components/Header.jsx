@@ -43,6 +43,14 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
+            {user?.role === 'admin' && (
+              <Link
+                to="/admin"
+                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 hover:scale-105 active:scale-95 ${isActive('/admin')}`}
+              >
+                Admin
+              </Link>
+            )}
           </nav>
 
           {/* Actions */}
@@ -105,6 +113,15 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
+            {user?.role === 'admin' && (
+              <Link
+                to="/admin"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-200 ${isActive('/admin')}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Admin Dashboard
+              </Link>
+            )}
             <div className="h-px bg-slate-700 my-2" />
             {user ? (
               <>

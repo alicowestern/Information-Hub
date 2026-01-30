@@ -9,6 +9,8 @@ import Contact from './pages/Contact'
 import ShareResource from './pages/ShareResource'
 import LoginSignup from './pages/LoginSignup'
 import Profile from './pages/Profile'
+import AdminDashboard from './pages/AdminDashboard'
+import AdminRoute from './components/AdminRoute'
 
 function App() {
   return (
@@ -25,6 +27,11 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+
+            {/* Admin Routes */}
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+            </Route>
           </Routes>
         </main>
         <Footer />
