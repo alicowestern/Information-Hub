@@ -11,10 +11,10 @@ const Button = ({
   const baseStyles = 'font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-secondary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none'
 
   const variants = {
-    primary: 'bg-primary text-white hover:bg-primary/90 active:scale-[0.98] shadow-md hover:shadow-lg transition-transform',
-    secondary: 'bg-secondary text-white hover:bg-secondary/90 active:scale-[0.98] shadow-md hover:shadow-lg transition-transform',
-    outline: 'border-2 border-primary text-primary hover:bg-primary/5 active:scale-[0.98] transition-colors',
-    ghost: 'text-text-secondary hover:text-primary hover:bg-primary/5 transition-all',
+    primary: 'bg-secondary text-white hover:bg-secondary/90 active:scale-[0.98] shadow-md hover:shadow-lg transition-transform',
+    secondary: 'bg-slate-700 text-white hover:bg-slate-600 active:scale-[0.98] shadow-md hover:shadow-lg transition-transform',
+    outline: 'border-2 border-slate-600 text-white hover:bg-white/5 active:scale-[0.98] transition-colors',
+    ghost: 'text-gray-300 hover:text-white hover:bg-white/5 transition-all',
     danger: 'bg-rose-600 text-white hover:bg-rose-700 active:scale-[0.98]'
   }
 

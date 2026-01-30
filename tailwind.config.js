@@ -8,22 +8,22 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#0F172A',
-          foreground: '#F8FAFC',
+          DEFAULT: '#6366f1', // Indigo 500
+          foreground: '#ffffff',
         },
         secondary: {
-          DEFAULT: '#4F46E5',
+          DEFAULT: '#4F46E5', // Indigo 600
           foreground: '#FFFFFF',
         },
         accent: {
           DEFAULT: '#14B8A6',
           foreground: '#FFFFFF',
         },
-        background: '#F8FAFC',
-        card: '#FFFFFF',
+        background: '#0F172A', // Slate 900
+        card: '#1E293B', // Slate 800
         text: {
-          primary: '#111827',
-          secondary: '#6B7280',
+          primary: '#F8FAFC', // Slate 50
+          secondary: '#94A3B8', // Slate 400
         },
         success: {
           500: '#10b981',

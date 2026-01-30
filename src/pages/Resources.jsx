@@ -63,15 +63,15 @@ const Resources = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-slate-900">
       {/* Top band */}
-      <div className="border-b border-gray-200 bg-white">
+      <div className="border-b border-slate-700 bg-slate-800">
         <div className="container-custom py-12 md:py-16">
           <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
               Resource Library
             </h1>
-            <p className="text-lg text-gray-600 max-w-2xl leading-relaxed">
+            <p className="text-lg text-gray-300 max-w-2xl leading-relaxed">
               Explore our collection of verified articles, courses, and tools. Filter by category or search to find exactly what you need to level up.
             </p>
           </div>
@@ -82,15 +82,15 @@ const Resources = () => {
         <div className="lg:grid lg:grid-cols-12 lg:gap-10">
           {/* Sidebar filters */}
           <aside className="lg:col-span-4 xl:col-span-3 mb-8 lg:mb-0">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:sticky lg:top-28">
+            <div className="bg-slate-800 rounded-2xl shadow-sm border border-slate-700 p-6 lg:sticky lg:top-28">
               <div className="flex items-center gap-2 mb-6">
                 <Filter className="w-5 h-5 text-gray-400" />
-                <h2 className="text-base font-semibold text-gray-900">Filters</h2>
+                <h2 className="text-base font-semibold text-white">Filters</h2>
               </div>
 
               {/* Search Bar */}
               <div className="mb-6">
-                <label className="block text-sm font-semibold text-gray-900 mb-2.5" htmlFor="resource-search">
+                <label className="block text-sm font-semibold text-white mb-2.5" htmlFor="resource-search">
                   Search Resources
                 </label>
                 <div className="relative group">
@@ -117,7 +117,7 @@ const Resources = () => {
 
               {/* Topic Filter */}
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-3">
+                <label className="block text-sm font-medium text-gray-300 mb-3">
                   Categories
                 </label>
                 <div className="space-y-1">
@@ -125,7 +125,7 @@ const Resources = () => {
                     onClick={() => handleCategoryChange('all')}
                     className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${selectedCategory === 'all'
                       ? 'bg-primary-50 text-primary-700'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      : 'text-gray-400 hover:bg-slate-700 hover:text-white'
                       }`}
                   >
                     All Categories
@@ -136,12 +136,12 @@ const Resources = () => {
                       onClick={() => handleCategoryChange(category.id)}
                       className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${selectedCategory === category.id
                         ? 'bg-secondary/10 text-secondary shadow-sm ring-1 ring-secondary/20'
-                        : 'text-text-secondary hover:bg-gray-50 hover:text-primary'
+                        : 'text-gray-400 hover:bg-slate-700 hover:text-white'
                         }`}
                     >
-                      <span className={`w-6 h-6 rounded-md flex items-center justify-center ${selectedCategory === category.id ? 'bg-secondary/20' : 'bg-gray-100'
+                      <span className={`w-6 h-6 rounded-md flex items-center justify-center ${selectedCategory === category.id ? 'bg-secondary/20' : 'bg-slate-700'
                         } transition-colors`}>
-                        <CategoryIcon name={category.icon} className={`w-3.5 h-3.5 ${selectedCategory === category.id ? 'text-secondary' : 'text-text-secondary'
+                        <CategoryIcon name={category.icon} className={`w-3.5 h-3.5 ${selectedCategory === category.id ? 'text-secondary' : 'text-gray-400'
                           }`} />
                       </span>
                       {category.name}
@@ -152,7 +152,7 @@ const Resources = () => {
 
               {/* Active Filters Display */}
               {(selectedCategory !== 'all' || searchQuery) && (
-                <div className="pt-6 border-t border-gray-100">
+                <div className="pt-6 border-t border-slate-700">
                   <div className="flex flex-wrap gap-2">
                     {selectedCategory !== 'all' && (
                       <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary-700 border border-primary-100">
@@ -182,7 +182,7 @@ const Resources = () => {
                       setSearchQuery('')
                       handleCategoryChange('all')
                     }}
-                    className="mt-4 text-xs font-medium text-gray-500 hover:text-gray-900 underline underline-offset-2"
+                    className="mt-4 text-xs font-medium text-gray-500 hover:text-gray-300 underline underline-offset-2"
                   >
                     Clear all filters
                   </button>
@@ -196,7 +196,7 @@ const Resources = () => {
             {/* Results header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-1">
+                <h2 className="text-2xl font-bold text-white mb-1">
                   {loading ? (
                     <span className="inline-flex items-center gap-2">
                       <Loader2 className="w-5 h-5 animate-spin text-primary-500" />
@@ -210,7 +210,7 @@ const Resources = () => {
                   )}
                 </h2>
                 {!loading && (
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-400">
                     {selectedCategory === 'all'
                       ? 'Showing all resources'
                       : `Filtered by ${categories.find(c => c.id === selectedCategory)?.name}`}
@@ -218,7 +218,7 @@ const Resources = () => {
                 )}
               </div>
               {resources.length > 0 && !loading && (
-                <div className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-lg border border-gray-200">
+                <div className="flex items-center gap-2 text-sm text-gray-300 bg-slate-800 px-4 py-2 rounded-lg border border-slate-700">
                   <Sparkles className="w-4 h-4 text-primary-500" />
                   <span>All verified resources</span>
                 </div>
@@ -240,12 +240,12 @@ const Resources = () => {
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-16 text-center animate-fade-in">
-                <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6">
+              <div className="bg-slate-800 rounded-2xl shadow-sm border border-slate-700 p-16 text-center animate-fade-in">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-slate-700 rounded-full mb-6">
                   <Search className="w-10 h-10 text-gray-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">No resources found</h3>
-                <p className="text-gray-600 mb-8 max-w-md mx-auto leading-relaxed">
+                <h3 className="text-2xl font-bold text-white mb-3">No resources found</h3>
+                <p className="text-gray-400 mb-8 max-w-md mx-auto leading-relaxed">
                   We couldn't find any resources matching your search criteria. Try adjusting your filters or search terms to discover more resources.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -261,7 +261,7 @@ const Resources = () => {
                   </button>
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-sm font-semibold rounded-lg shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500 transition-all duration-200"
+                    className="inline-flex items-center justify-center px-6 py-3 border border-slate-600 text-sm font-semibold rounded-lg shadow-sm text-gray-300 bg-slate-800 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500 transition-all duration-200"
                   >
                     Clear Search
                   </button>

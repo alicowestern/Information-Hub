@@ -25,7 +25,7 @@ const Profile = () => {
 
   const fetchUserResources = async (currentUser) => {
     if (!currentUser) return
-    
+
     setResourcesLoading(true)
     try {
       // Try to fetch user's resources from API
@@ -73,29 +73,28 @@ const Profile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-slate-900 py-8">
       <div className="container-custom max-w-6xl">
         {/* Profile Header */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <div className="bg-slate-800 rounded-xl shadow-sm border border-slate-700 p-8 mb-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="flex items-center gap-6">
               <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 {user.name?.charAt(0).toUpperCase() || 'U'}
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">{user.name || 'User'}</h1>
-                <div className="flex flex-col gap-2 text-gray-600">
+                <h1 className="text-3xl font-bold text-white mb-2">{user.name || 'User'}</h1>
+                <div className="flex flex-col gap-2 text-gray-400">
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4" />
                     <span className="text-sm">{user.email}</span>
                   </div>
                   {user.role && (
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-1 rounded text-xs font-semibold ${
-                        user.role === 'admin' 
-                          ? 'bg-purple-100 text-purple-700' 
-                          : 'bg-gray-100 text-gray-700'
-                      }`}>
+                      <span className={`px-2 py-1 rounded text-xs font-semibold ${user.role === 'admin'
+                          ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
+                          : 'bg-slate-700 text-gray-300 border border-slate-600'
+                        }`}>
                         {user.role === 'admin' ? 'Admin' : 'Member'}
                       </span>
                     </div>
@@ -120,28 +119,28 @@ const Profile = () => {
 
         {/* Stats Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="text-3xl font-bold text-gray-900 mb-1">{userResources.length}</div>
-            <div className="text-sm text-gray-600">Resources Shared</div>
+          <div className="bg-slate-800 rounded-xl shadow-sm border border-slate-700 p-6">
+            <div className="text-3xl font-bold text-white mb-1">{userResources.length}</div>
+            <div className="text-sm text-gray-400">Resources Shared</div>
           </div>
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="text-3xl font-bold text-gray-900 mb-1">
+          <div className="bg-slate-800 rounded-xl shadow-sm border border-slate-700 p-6">
+            <div className="text-3xl font-bold text-white mb-1">
               {userResources.filter(r => r.status === 'verified').length}
             </div>
-            <div className="text-sm text-gray-600">Verified Resources</div>
+            <div className="text-sm text-gray-400">Verified Resources</div>
           </div>
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="text-3xl font-bold text-gray-900 mb-1">
+          <div className="bg-slate-800 rounded-xl shadow-sm border border-slate-700 p-6">
+            <div className="text-3xl font-bold text-white mb-1">
               {userResources.filter(r => r.featured).length}
             </div>
-            <div className="text-sm text-gray-600">Featured Resources</div>
+            <div className="text-sm text-gray-400">Featured Resources</div>
           </div>
         </div>
 
         {/* My Resources Section */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+        <div className="bg-slate-800 rounded-xl shadow-sm border border-slate-700 p-8">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">My Shared Resources</h2>
+            <h2 className="text-2xl font-bold text-white">My Shared Resources</h2>
             <Link to="/share-resource">
               <Button variant="outline" size="sm">
                 <Plus className="w-4 h-4 mr-2" />
@@ -156,9 +155,9 @@ const Profile = () => {
             </div>
           ) : userResources.length === 0 ? (
             <div className="text-center py-12">
-              <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">No resources yet</h3>
-              <p className="text-gray-600 mb-6 max-w-md mx-auto">
+              <AlertCircle className="w-12 h-12 text-gray-500 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-white mb-2">No resources yet</h3>
+              <p className="text-gray-400 mb-6 max-w-md mx-auto">
                 You haven't shared any resources yet. Start contributing to the community by sharing your first resource!
               </p>
               <Link to="/share-resource">
@@ -185,12 +184,12 @@ const Profile = () => {
         </div>
 
         {/* How to Access Shared Resources Info */}
-        <div className="mt-8 bg-primary-50 border border-primary-200 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            <ExternalLink className="w-5 h-5 text-primary-600" />
+        <div className="mt-8 bg-slate-800 border border-slate-700 rounded-xl p-6">
+          <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+            <ExternalLink className="w-5 h-5 text-indigo-400" />
             How to Access Your Shared Resources
           </h3>
-          <div className="space-y-3 text-sm text-gray-700">
+          <div className="space-y-3 text-sm text-gray-300">
             <p>
               <strong>1. After Sharing:</strong> When you submit a resource through the "Share Resource" page, it's sent for review.
             </p>

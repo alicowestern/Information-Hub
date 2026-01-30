@@ -13,7 +13,7 @@ import Profile from './pages/Profile'
 function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col bg-gray-50 font-sans text-gray-900">
+      <div className="min-h-screen flex flex-col bg-slate-900 font-sans text-gray-100">
         <Header />
         <main className="flex-grow">
           <Routes>

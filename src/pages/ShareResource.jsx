@@ -89,12 +89,12 @@ const ShareResource = () => {
   if (isSubmitted) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center animate-fade-in border border-gray-100">
-          <div className="w-16 h-16 bg-success-100 text-success-600 rounded-full flex items-center justify-center mx-auto mb-6">
+        <div className="max-w-md w-full bg-slate-800 rounded-2xl shadow-xl p-8 text-center animate-fade-in border border-slate-700">
+          <div className="w-16 h-16 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Submission Received!</h2>
-          <p className="text-gray-600 mb-8">
+          <h2 className="text-2xl font-bold text-white mb-4">Submission Received!</h2>
+          <p className="text-gray-300 mb-8">
             Thank you for sharing, <strong>{user.name}</strong>. Your resource <strong>{formData.title}</strong> has been submitted for review. Once verified, it will be added to the hub.
           </p>
           <div className="flex flex-col gap-3">
@@ -124,32 +124,32 @@ const ShareResource = () => {
   }
 
   return (
-    <div className="py-12 md:py-24 bg-background">
+    <div className="py-12 md:py-24 bg-slate-900">
       <div className="container-custom max-w-2xl">
         <div className="text-center mb-12">
-          <h1 className="text-3xl md:text-5xl font-bold text-primary mb-4 tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
             Share a Resource
           </h1>
-          <p className="text-lg text-text-secondary font-light">
+          <p className="text-lg text-gray-300 font-light">
             Know a great article, course, or tool? Share it with the community.
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl shadow-primary/5 border border-gray-100 p-8 md:p-12 mb-12">
+        <div className="bg-slate-800 rounded-2xl shadow-xl border border-slate-700 p-8 md:p-12 mb-12">
           {!user ? (
             <div className="text-center py-8">
-              <AlertCircle className="w-12 h-12 text-warning-500 mx-auto mb-4" />
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Login Required</h3>
-              <p className="text-gray-600 mb-6">You need to be logged in to submit a resource.</p>
+              <AlertCircle className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
+              <h3 className="text-lg font-bold text-white mb-2">Login Required</h3>
+              <p className="text-gray-400 mb-6">You need to be logged in to submit a resource.</p>
               <Link to="/auth">
                 <Button variant="primary">Log In / Sign Up</Button>
               </Link>
             </div>
           ) : (
             <>
-              <div className="bg-primary-50 border border-primary-100 rounded-lg p-4 mb-8 flex gap-3">
-                <AlertCircle className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                <p className="text-sm text-primary-800">
+              <div className="bg-slate-700/50 border border-slate-600 rounded-lg p-4 mb-8 flex gap-3">
+                <AlertCircle className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+                <p className="text-sm text-gray-300">
                   All submissions are reviewed by our team to assign the <strong>Verified</strong> badge. Please ensure the link is direct and high-quality.
                 </p>
               </div>
@@ -162,7 +162,7 @@ const ShareResource = () => {
                 )}
 
                 <div>
-                  <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="title" className="block text-sm font-medium text-gray-300 mb-1">
                     Resource Title
                   </label>
                   <input
@@ -173,12 +173,12 @@ const ShareResource = () => {
                     value={formData.title}
                     onChange={handleChange}
                     placeholder="e.g. The Complete Guide to Flexbox"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="url" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="url" className="block text-sm font-medium text-gray-300 mb-1">
                     URL
                   </label>
                   <input
@@ -189,13 +189,13 @@ const ShareResource = () => {
                     value={formData.url}
                     onChange={handleChange}
                     placeholder="https://..."
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="category" className="block text-sm font-medium text-gray-300 mb-1">
                       Category
                     </label>
                     <select
@@ -204,7 +204,7 @@ const ShareResource = () => {
                       required
                       value={formData.category}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none bg-white transition-all"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-700 text-white focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
                     >
                       <option value="">Select a category</option>
                       {categories.map(cat => (
@@ -214,7 +214,7 @@ const ShareResource = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="type" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="type" className="block text-sm font-medium text-gray-300 mb-1">
                       Type
                     </label>
                     <select
@@ -222,7 +222,7 @@ const ShareResource = () => {
                       name="type"
                       value={formData.type}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none bg-white transition-all"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-700 text-white focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all"
                     >
                       <option>Article</option>
                       <option>Video</option>
@@ -235,7 +235,7 @@ const ShareResource = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="description" className="block text-sm font-medium text-gray-300 mb-1">
                     Description (Optional)
                   </label>
                   <textarea
@@ -245,7 +245,7 @@ const ShareResource = () => {
                     value={formData.description}
                     onChange={handleChange}
                     placeholder="Why is this resource useful?"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-600 bg-slate-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all resize-none"
                   />
                 </div>
 
@@ -266,10 +266,10 @@ const ShareResource = () => {
         </div>
 
         {/* Suggestion / Contact Section */}
-        <div className="bg-secondary/5 rounded-2xl p-8 border border-secondary/10 flex flex-col md:flex-row items-center justify-between gap-6 animate-fade-in">
+        <div className="bg-slate-800 rounded-2xl p-8 border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6 animate-fade-in">
           <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold text-primary mb-2">Can't find a category?</h3>
-            <p className="text-text-secondary text-sm leading-relaxed">
+            <h3 className="text-xl font-bold text-white mb-2">Can't find a category?</h3>
+            <p className="text-gray-400 text-sm leading-relaxed">
               If you have suggestions for new categories or want to provide feedback on the platform,
               we'd love to hear from you.
             </p>

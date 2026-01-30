@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
+import Logo from '../components/Logo'
 import { Mail, Lock, User, ArrowRight, Github, Loader2 } from 'lucide-react'
 import { api } from '../services/api'
 
@@ -35,33 +36,33 @@ const LoginSignup = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-            <div className="sm:mx-auto sm:w-full sm:max-w-md">
-                <div className="flex justify-center mb-6">
-                    <div className="w-12 h-12 bg-gradient-to-tr from-primary-600 to-primary-400 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">
-                        IH
-                    </div>
-                </div>
-                <h2 className="text-center text-3xl font-bold tracking-tight text-gray-900">
+        <div className="min-h-screen bg-slate-900 flex flex-col py-12 sm:px-6 lg:px-8 relative">
+            {/* Find Here Logo - Consistent across all pages, always links to Resources */}
+            <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-10">
+                <Logo />
+            </div>
+
+            <div className="sm:mx-auto sm:w-full sm:max-w-md mt-16">
+                <h2 className="text-center text-3xl font-bold tracking-tight text-white">
                     {isLogin ? 'Welcome back' : 'Create an account'}
                 </h2>
-                <p className="mt-2 text-center text-sm text-gray-600">
+                <p className="mt-2 text-center text-sm text-gray-400">
                     {isLogin ? 'Sign in to access your saved resources' : 'Join the community of developers and learners'}
                 </p>
             </div>
 
             <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-                <div className="bg-white py-8 px-4 shadow-xl shadow-gray-200/50 sm:rounded-xl sm:px-10 border border-gray-100">
+                <div className="bg-slate-800 py-8 px-4 shadow-xl sm:rounded-xl sm:px-10 border border-slate-700 animate-fade-in transform transition-all duration-300">
                     <form className="space-y-6" onSubmit={handleSubmit}>
                         {error && (
-                            <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm flex items-center">
+                            <div className="bg-red-500/10 text-red-400 p-3 rounded-lg text-sm flex items-center border border-red-500/20">
                                 {error}
                             </div>
                         )}
 
                         {!isLogin && (
                             <div>
-                                <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+                                <label htmlFor="name" className="block text-sm font-medium text-gray-300">
                                     Full Name
                                 </label>
                                 <div className="mt-1 relative rounded-md shadow-sm">
@@ -76,7 +77,7 @@ const LoginSignup = () => {
                                         required
                                         value={formData.name}
                                         onChange={handleChange}
-                                        className="block w-full pl-10 px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                                        className="block w-full pl-10 px-3 py-2 border-2 border-slate-600 rounded-xl bg-slate-700/50 text-white placeholder-gray-400 focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all duration-200 sm:text-sm input-focus"
                                         placeholder="John Doe"
                                     />
                                 </div>
@@ -84,7 +85,7 @@ const LoginSignup = () => {
                         )}
 
                         <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-300">
                                 Email address
                             </label>
                             <div className="mt-1 relative rounded-md shadow-sm">
@@ -99,14 +100,14 @@ const LoginSignup = () => {
                                     required
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className="block w-full pl-10 px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                                    className="block w-full pl-10 px-3 py-2 border-2 border-slate-600 rounded-xl bg-slate-700/50 text-white placeholder-gray-400 focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all duration-200 sm:text-sm input-focus"
                                     placeholder="you@example.com"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="password" className="block text-sm font-medium text-gray-300">
                                 Password
                             </label>
                             <div className="mt-1 relative rounded-md shadow-sm">
@@ -121,7 +122,7 @@ const LoginSignup = () => {
                                     required
                                     value={formData.password}
                                     onChange={handleChange}
-                                    className="block w-full pl-10 px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                                    className="block w-full pl-10 px-3 py-2 border-2 border-slate-600 rounded-xl bg-slate-700/50 text-white placeholder-gray-400 focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all duration-200 sm:text-sm input-focus"
                                     placeholder="••••••••"
                                 />
                             </div>
@@ -133,16 +134,16 @@ const LoginSignup = () => {
                                     id="remember-me"
                                     name="remember-me"
                                     type="checkbox"
-                                    className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
+                                    className="h-4 w-4 text-secondary focus:ring-secondary border-slate-600 bg-slate-700 rounded transition-colors"
                                 />
-                                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
+                                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-300">
                                     Remember me
                                 </label>
                             </div>
 
                             {isLogin && (
                                 <div className="text-sm">
-                                    <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
+                                    <a href="#" className="font-medium text-secondary hover:text-secondary/80 transition-colors">
                                         Forgot your password?
                                     </a>
                                 </div>
@@ -170,17 +171,17 @@ const LoginSignup = () => {
                     <div className="mt-6">
                         <div className="relative">
                             <div className="absolute inset-0 flex items-center">
-                                <div className="w-full border-t border-gray-200" />
+                                <div className="w-full border-t border-slate-600" />
                             </div>
                             <div className="relative flex justify-center text-sm">
-                                <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                                <span className="px-2 bg-slate-800 text-gray-400">Or continue with</span>
                             </div>
                         </div>
 
                         <div className="mt-6 grid grid-cols-1 gap-3">
                             <button
                                 type="button"
-                                className="w-full inline-flex justify-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors"
+                                className="w-full inline-flex justify-center py-2.5 px-4 border border-slate-600 rounded-lg shadow-sm bg-slate-700 text-sm font-medium text-white hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors"
                             >
                                 <Github className="w-5 h-5 mr-2" />
                                 <span>GitHub</span>
@@ -189,14 +190,14 @@ const LoginSignup = () => {
                     </div>
 
                     <div className="mt-6 text-center">
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-gray-400">
                             {isLogin ? "Don't have an account? " : "Already have an account? "}
                             <button
                                 onClick={() => {
                                     setIsLogin(!isLogin)
                                     setError('')
                                 }}
-                                className="font-medium text-primary-600 hover:text-primary-500 transition-colors"
+                                className="font-semibold text-secondary hover:text-secondary/80 transition-colors"
                             >
                                 {isLogin ? 'Sign up' : 'Log in'}
                             </button>
